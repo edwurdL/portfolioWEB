@@ -55,6 +55,29 @@ export default function Cr10Upgrade() {
         compensated correctly across its full area.
       </p>
 
+      <Figure
+        folder={FOLDER}
+        file="first-layer-test.webp"
+        caption="A first-layer test print, checking the auto bed leveling"
+      />
+
+      <p>
+        With leveling working, I moved on to calibrating flow rate and linear advance, to prevent
+        ghosting.
+      </p>
+
+      <Figure
+        folder={FOLDER}
+        file="linear-advance-comparison.webp"
+        caption="Two test cubes: linear advance on (left) and off (right)"
+      />
+
+      <Figure
+        folder={FOLDER}
+        file="calibrated-prints.webp"
+        caption="The half cube (right) was printed with the final, tuned linear advance, which eliminates a lot of the ghosting and gives smooth faces"
+      />
+
       <Figure folder={FOLDER} file="IMG_6159.webp" caption="The rebuilt CR-10 back in service" />
     </>
   )

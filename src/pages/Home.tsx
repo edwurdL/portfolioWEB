@@ -6,7 +6,7 @@ import { loadPhotos } from '../lib/api'
 import { projectPhoto } from '../lib/projectPhotos'
 import { createPhoto } from '../types'
 import type { Photo } from '../types'
-import { PROJECTS, STATUS_LABEL, TitleWithIcon } from './Projects'
+import { PROJECTS, TitleWithIcon, statusLine } from './Projects'
 import { POSTS, postBySlug, postForProject } from '../posts'
 import { TERMS, courseAnchor } from './Coursework'
 import { MOCK as MOCK_PHOTOS } from './Photos'
@@ -97,7 +97,7 @@ const PROJECT_PREVIEWS: Preview[] = PROJECTS.filter(p => POSTS.some(post => post
         <TitleWithIcon title={p.title} icon={p.icon} size="h-[1.05em]" />
       </p>
       <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
-        {STATUS_LABEL[p.status]} · {p.date}
+        {[statusLine(p), p.date].filter(Boolean).join(' · ')}
       </p>
       <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">{p.shortDesc}</p>
     </>

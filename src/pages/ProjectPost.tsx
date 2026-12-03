@@ -1,17 +1,20 @@
 import { Link, useParams } from 'react-router-dom'
-import { PROJECTS, STATUS_LABEL, TitleWithIcon } from './Projects'
-import { postBySlug } from '../posts'
+import { PROJECTS, ProjectCard, STATUS_LABEL, TitleWithIcon, projectsIn } from './Projects'
+import { postBySlug, postForProject } from '../posts'
 
-function BackLink() {
+/** Back to the folder a project sits in, or else to all projects. */
+function BackLink({ folderId }: { folderId?: string }) {
+  const folder = folderId ? PROJECTS.find(p => p.id === folderId) : undefined
+  const folderPost = folder && postForProject(folder.id)
   return (
     <Link
-      to="/projects"
+      to={folderPost ? `/projects/${folderPost.slug}` : '/projects'}
       className="group inline-flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform">
         <line x1="20" y1="12" x2="4" y2="12" /><polyline points="10 6 4 12 10 18" />
       </svg>
-      All projects
+      {folder && folderPost ? folder.title : 'All projects'}
     </Link>
   )
 }
@@ -39,10 +42,11 @@ export default function ProjectPost() {
   }
 
   const { Body } = post
+  const inside = projectsIn(project.id)
 
   return (
     <main className="frame pt-10 pb-20 sm:pt-14">
-      <BackLink />
+      <BackLink folderId={project.partOf} />
 
       <header className="mt-10 mb-12 pb-10 border-b border-zinc-900 dark:border-zinc-100">
         <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] tracking-tight text-zinc-900 dark:text-zinc-100 max-w-[18ch] text-balance">
@@ -51,14 +55,24 @@ export default function ProjectPost() {
         <p className="mt-6 max-w-[60ch] text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">{project.shortDesc}</p>
 
         <dl className="mt-8 grid grid-cols-2 sm:flex sm:flex-wrap gap-x-12 gap-y-4 text-sm">
-          <div>
-            <dt className="text-zinc-500 dark:text-zinc-400">Status</dt>
-            <dd className="mt-0.5 text-zinc-900 dark:text-zinc-100">{STATUS_LABEL[project.status]}</dd>
-          </div>
-          <div>
-            <dt className="text-zinc-500 dark:text-zinc-400">Date</dt>
-            <dd className="mt-0.5 text-zinc-900 dark:text-zinc-100 tabular-nums">{project.date}</dd>
-          </div>
+          {/* A folder has no status or date of its own; its projects each do. */}
+          {inside.length ? (
+            <div>
+              <dt className="text-zinc-500 dark:text-zinc-400">Contains</dt>
+              <dd className="mt-0.5 text-zinc-900 dark:text-zinc-100">{inside.length} {inside.length === 1 ? 'project' : 'projects'}</dd>
+            </div>
+          ) : (
+            <>
+              <div>
+                <dt className="text-zinc-500 dark:text-zinc-400">Status</dt>
+                <dd className="mt-0.5 text-zinc-900 dark:text-zinc-100">{STATUS_LABEL[project.status]}</dd>
+              </div>
+              <div>
+                <dt className="text-zinc-500 dark:text-zinc-400">Date</dt>
+                <dd className="mt-0.5 text-zinc-900 dark:text-zinc-100 tabular-nums">{project.date}</dd>
+              </div>
+            </>
+          )}
           <div className="col-span-2 sm:max-w-[40ch]">
             <dt className="text-zinc-500 dark:text-zinc-400">Built with</dt>
             <dd className="mt-0.5 text-zinc-900 dark:text-zinc-100">{project.tags.join(', ')}</dd>
@@ -90,8 +104,16 @@ export default function ProjectPost() {
         <Body />
       </article>
 
+      {inside.length > 0 && (
+        <section aria-label="Projects in this folder" className="mt-16 pt-10 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {inside.map(p => <ProjectCard key={p.id} p={p} />)}
+          </div>
+        </section>
+      )}
+
       <div className="mt-16 pt-6 border-t border-zinc-200 dark:border-zinc-800">
-        <BackLink />
+        <BackLink folderId={project.partOf} />
       </div>
     </main>
   )

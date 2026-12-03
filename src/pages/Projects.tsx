@@ -86,6 +86,18 @@ export const PROJECTS: ProjectEntry[] = [
     liveUrl: '',
   },
   {
+    id: '3',
+    cover: projectPhoto('esp32-sensor-coprocessor', 'card.webp'),
+    title: 'ESP32 Sensor Coprocessor for Position Tracking',
+    category: 'robotics',
+    date: 'Jun 2026, Aug–Oct 2026',
+    shortDesc: 'Third-party VL53L1X time-of-flight sensors read over I2C by an ESP32 coprocessor, streamed over serial to the main robot controller to validate position tracking.',
+    tags: ['ESP32', 'I2C', 'Embedded', 'Sensors', 'Robotics'],
+    status: 'in-progress',
+    repoUrl: '',
+    liveUrl: '',
+  },
+  {
     id: '1',
     cover: projectPhoto('portfolio-website', 'cover.webp'),
     title: 'Portfolio Website & Self-Hosted Server',
@@ -110,19 +122,21 @@ export const PROJECTS: ProjectEntry[] = [
     liveUrl: '',
   },
   {
-    id: '3',
-    cover: projectPhoto('esp32-sensor-coprocessor', 'IMG_9071.webp'),
-    title: 'ESP32 Sensor Coprocessor for Position Tracking',
+    // A folder: smaller VEX parts projects (each with its own date and page)
+    // are grouped under it with partOf: '14', so it has no date of its own.
+    id: '14',
+    title: 'Custom-Manufactured VEX Components',
     category: 'robotics',
-    date: 'Jun 2026',
-    shortDesc: 'Third-party VL53L1X time-of-flight sensors read over I2C by an ESP32 coprocessor, streamed over serial to the main robot controller to validate position tracking.',
-    tags: ['ESP32', 'I2C', 'Embedded', 'Sensors', 'Robotics'],
+    date: '',
+    shortDesc: 'Smaller projects replacing stock VEX parts with custom-manufactured ones, to cut costs, improve performance, and give us more control over geometry.',
+    tags: ['Mechanical Design', 'CAD', 'Manufacturing', 'Laser Cutting', 'Prototyping', 'VEX'],
     status: 'completed',
     repoUrl: '',
     liveUrl: '',
   },
   {
     id: '4',
+    partOf: '14',
     cover: projectPhoto('vex-robot-structures', 'card-still.webp'),
     animated: projectPhoto('vex-robot-structures', 'card-preview.webp'),
     title: 'Custom-Manufactured VEX Robot Structures',
@@ -130,6 +144,33 @@ export const PROJECTS: ProjectEntry[] = [
     date: 'Dec 2025 – May 2026',
     shortDesc: 'Laser-cut sheet plastic and metal structural parts for VEX competition robots, including a robot I designed and built, taken from an ABS prototype to a production version in polypropylene and aluminum.',
     tags: ['Mechanical Design', 'CAD', 'Laser Cutting', 'Manufacturing', 'VEX'],
+    status: 'completed',
+    repoUrl: '',
+    liveUrl: '',
+  },
+  {
+    id: '15',
+    partOf: '14',
+    cover: projectPhoto('sheet-metal-intake', 'card.webp'),
+    title: 'One-Piece Sheet Metal Intake',
+    category: 'robotics',
+    date: 'Mar–Apr 2026',
+    shortDesc: 'An intake bent from a single sheet of metal instead of built from multiple pieces, with the geometry verified in polycarbonate first, then moved from 6061 aluminum, which cracked when bent, to 5052.',
+    tags: ['Sheet Metal', 'Mechanical Design', 'Manufacturing', 'VEX'],
+    status: 'completed',
+    repoUrl: '',
+    liveUrl: '',
+  },
+  {
+    id: '16',
+    partOf: '14',
+    cover: projectPhoto('molded-wheels', 'card.webp'),
+    title: 'Molded Silicone Compression Wheels',
+    category: 'robotics',
+    // TODO: date. The photos were all taken Dec 3, 2026, long after the work.
+    date: '',
+    shortDesc: 'Compression wheels molded from platinum-cure silicone in 3D-printed molds instead of bought from VEX, cutting costs and allowing custom-shaped wheels, with the molds moved from TPU to PLA and slimmed to thin walls.',
+    tags: ['Mold Design', 'CAD', '3D Printing', 'Silicone Casting', 'VEX'],
     status: 'completed',
     repoUrl: '',
     liveUrl: '',
@@ -150,6 +191,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: '12',
+    partOf: '14',
     cover: projectPhoto('custom-omni-wheels', '6-lineup.webp'),
     title: 'Custom Ball-Bearing Omni Wheels',
     category: 'robotics',
@@ -187,9 +229,102 @@ export const PROJECTS: ProjectEntry[] = [
   },
 ]
 
+/** The projects grouped under a folder project, in list order (newest first). */
+export function projectsIn(folderId: string): ProjectEntry[] {
+  return PROJECTS.filter(p => p.partOf === folderId)
+}
+
+/** What a card or preview says in place of status: a folder counts its projects instead. */
+export function statusLine(p: ProjectEntry): string {
+  const inside = projectsIn(p.id)
+  if (inside.length) return `Folder · ${inside.length} project${inside.length === 1 ? '' : 's'}`
+  return p.course ? 'Coursework' : STATUS_LABEL[p.status]
+}
+
+/**
+ * One project's card, as shown on the Projects page and on a folder's page.
+ * Projects with a post open their own page, coursework links to its course,
+ * and the rest are a plain card.
+ */
+export function ProjectCard({ p }: { p: ProjectEntry }) {
+  const post = postForProject(p.id)
+  const to = post ? `/projects/${post.slug}` : p.course && `/coursework#${courseAnchor(p.course)}`
+  const inside = projectsIn(p.id)
+
+  const card = (
+    <>
+      <div className="mb-5 aspect-[4/3] overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+        {inside.length ? (
+          // A folder shows the covers of what's inside it, tiled.
+          <div className={`h-full grid gap-px ${inside.length > 1 ? 'grid-cols-2' : ''} ${
+            inside.length > 2 ? 'grid-rows-[repeat(2,minmax(0,1fr))]' : 'grid-rows-[minmax(0,1fr)]'
+          }`}>
+            {inside.slice(0, 4).map(c => c.cover && (
+              <img
+                key={c.id}
+                src={c.cover}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full min-h-0 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              />
+            ))}
+          </div>
+        ) : p.cover ? (
+          // A clip plays where there is one; visitors who asked for
+          // reduced motion get its still frame instead. Clips keep their
+          // whole frame (many are portrait phone video); photos fill.
+          <picture>
+            {p.animated && <source srcSet={p.cover} media="(prefers-reduced-motion: reduce)" />}
+            <img
+              src={p.animated ?? p.cover}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={`w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.02] ${
+                p.animated ? 'object-contain' : 'object-cover'
+              }`}
+            />
+          </picture>
+        ) : (
+          // No photo (coursework has none to show): the name, set large, stands in.
+          <p className="h-full flex items-end p-6 font-serif text-5xl tracking-tight text-zinc-400 dark:text-zinc-500">
+            {p.course ?? p.title}
+          </p>
+        )}
+      </div>
+
+      <div className="flex items-baseline justify-between gap-4 text-sm">
+        <span className="text-zinc-900 dark:text-zinc-100">{statusLine(p)}</span>
+        <span className="text-zinc-500 dark:text-zinc-400 tabular-nums whitespace-nowrap">{p.date}</span>
+      </div>
+      <h2 className="mt-2 font-serif text-[1.65rem] leading-tight tracking-tight text-zinc-900 dark:text-zinc-100 text-balance">
+        <span className={to ? 'decoration-1 underline-offset-4 group-hover:underline' : ''}>
+          <TitleWithIcon title={p.title} icon={p.icon} size="h-[0.8em]" />
+        </span>
+      </h2>
+      <p className="mt-3 text-zinc-600 dark:text-zinc-400 leading-relaxed">{p.shortDesc}</p>
+      <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+        {p.tags.join(', ')}
+        {/* Says outright that the missing repo link is on purpose. */}
+        {p.course && <><br />{PRIVATE_CODE_NOTE}.</>}
+      </p>
+    </>
+  )
+
+  return to ? (
+    <Link to={to} className="group block">{card}</Link>
+  ) : (
+    <div>{card}</div>
+  )
+}
+
+/** Projects grouped into a folder show on its page, not in the main list. */
+const TOP_LEVEL = PROJECTS.filter(p => !p.partOf)
+
 export default function Projects() {
   const [filter, setFilter] = useState<Filter>(savedFilter)
-  const inFilter = (f: Filter) => (f === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === f))
+  const inFilter = (f: Filter) => (f === 'all' ? TOP_LEVEL : TOP_LEVEL.filter(p => p.category === f))
   const projects = inFilter(filter)
 
   const chooseFilter = (f: Filter) => {
@@ -224,62 +359,7 @@ export default function Projects() {
       </header>
 
       <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map(p => {
-          // Projects with a post open their own page, coursework links to its
-          // course, and the rest are a plain card.
-          const post = postForProject(p.id)
-          const to = post ? `/projects/${post.slug}` : p.course && `/coursework#${courseAnchor(p.course)}`
-          const card = (
-            <>
-              <div className="mb-5 aspect-[4/3] overflow-hidden bg-zinc-100 dark:bg-zinc-800">
-                {p.cover ? (
-                  // A clip plays where there is one; visitors who asked for
-                  // reduced motion get its still frame instead. Clips keep their
-                  // whole frame (many are portrait phone video); photos fill.
-                  <picture>
-                    {p.animated && <source srcSet={p.cover} media="(prefers-reduced-motion: reduce)" />}
-                    <img
-                      src={p.animated ?? p.cover}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className={`w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.02] ${
-                        p.animated ? 'object-contain' : 'object-cover'
-                      }`}
-                    />
-                  </picture>
-                ) : (
-                  // No photo (coursework has none to show): the name, set large, stands in.
-                  <p className="h-full flex items-end p-6 font-serif text-5xl tracking-tight text-zinc-400 dark:text-zinc-500">
-                    {p.course ?? p.title}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex items-baseline justify-between gap-4 text-sm">
-                <span className="text-zinc-900 dark:text-zinc-100">{p.course ? 'Coursework' : STATUS_LABEL[p.status]}</span>
-                <span className="text-zinc-500 dark:text-zinc-400 tabular-nums whitespace-nowrap">{p.date}</span>
-              </div>
-              <h2 className="mt-2 font-serif text-[1.65rem] leading-tight tracking-tight text-zinc-900 dark:text-zinc-100 text-balance">
-                <span className={to ? 'decoration-1 underline-offset-4 group-hover:underline' : ''}>
-                  <TitleWithIcon title={p.title} icon={p.icon} size="h-[0.8em]" />
-                </span>
-              </h2>
-              <p className="mt-3 text-zinc-600 dark:text-zinc-400 leading-relaxed">{p.shortDesc}</p>
-              <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
-                {p.tags.join(', ')}
-                {/* Says outright that the missing repo link is on purpose. */}
-                {p.course && <><br />{PRIVATE_CODE_NOTE}.</>}
-              </p>
-            </>
-          )
-
-          return to ? (
-            <Link key={p.id} to={to} className="group block">{card}</Link>
-          ) : (
-            <div key={p.id}>{card}</div>
-          )
-        })}
+        {projects.map(p => <ProjectCard key={p.id} p={p} />)}
       </div>
 
       <p className="mt-16 border-t border-zinc-200 dark:border-zinc-800 pt-5 text-sm text-zinc-500 dark:text-zinc-400">

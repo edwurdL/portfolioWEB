@@ -70,10 +70,15 @@ export interface Project {
   cover?: string
   /** A short animated clip shown instead of the cover; the cover is then its still frame. */
   animated?: string
+  /**
+   * The id of the folder project this one is grouped under. It then shows on
+   * that folder's page instead of in the main Projects list.
+   */
+  partOf?: string
 }
 
-/** A Projects page entry: every field filled in except the optional course, icon and cover. */
-export type ProjectEntry = Required<Omit<Project, 'course' | 'icon' | 'cover' | 'animated'>> & Pick<Project, 'course' | 'icon' | 'cover' | 'animated'>
+/** A Projects page entry: every field filled in except the optional course, icon, cover, animated and partOf. */
+export type ProjectEntry = Required<Omit<Project, 'course' | 'icon' | 'cover' | 'animated' | 'partOf'>> & Pick<Project, 'course' | 'icon' | 'cover' | 'animated' | 'partOf'>
 
 export function createPhoto(photo: Partial<Photo> & { id: string }): Required<Photo> {
   return {
