@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import type { ProjectCategory, ProjectEntry, ProjectStatus } from '../types'
 import { projectPhoto } from '../lib/projectPhotos'
 import { postForProject } from '../posts'
@@ -21,15 +20,20 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'software', label: 'Software' },
 ]
 
-// Remembered for the tab's session so opening a project page and coming back
-// keeps the list filtered the same way. Storage can be unavailable (private
-// windows, blocked site data), in which case the filter just starts at All.
+// The filter lives in the URL (/projects?filter=software), so a link can open
+// the list already filtered, and going back from a project returns to the same
+// view. Without the parameter the list falls back to the last filter chosen in
+// this tab, so the header's plain /projects link keeps it too. Storage can be
+// unavailable (private windows, blocked site data); then that falls back to All.
+const FILTER_PARAM = 'filter'
 const FILTER_KEY = 'projects-filter'
+
+const asFilter = (v: string | null): Filter | null =>
+  FILTERS.some(f => f.value === v) ? (v as Filter) : null
 
 function savedFilter(): Filter {
   try {
-    const v = sessionStorage.getItem(FILTER_KEY)
-    return FILTERS.some(f => f.value === v) ? (v as Filter) : 'all'
+    return asFilter(sessionStorage.getItem(FILTER_KEY)) ?? 'all'
   } catch {
     return 'all'
   }
@@ -323,13 +327,15 @@ export function ProjectCard({ p }: { p: ProjectEntry }) {
 const TOP_LEVEL = PROJECTS.filter(p => !p.partOf)
 
 export default function Projects() {
-  const [filter, setFilter] = useState<Filter>(savedFilter)
+  const [params, setParams] = useSearchParams()
+  const filter = asFilter(params.get(FILTER_PARAM)) ?? savedFilter()
   const inFilter = (f: Filter) => (f === 'all' ? TOP_LEVEL : TOP_LEVEL.filter(p => p.category === f))
   const projects = inFilter(filter)
 
   const chooseFilter = (f: Filter) => {
-    setFilter(f)
     try { sessionStorage.setItem(FILTER_KEY, f) } catch { /* not remembered; fine */ }
+    // Replace rather than push, so flipping filters doesn't fill the back button.
+    setParams(f === 'all' ? {} : { [FILTER_PARAM]: f }, { replace: true })
   }
 
   return (

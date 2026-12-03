@@ -18,6 +18,9 @@ function AnimatedRoutes() {
   useEffect(() => {
     if (location.pathname !== displayLocation.pathname) {
       setFading(true)
+    } else if (location.search !== displayLocation.search) {
+      // Same page, new query (the projects filter): no fade, just update.
+      setDisplayLocation(location)
     }
   }, [location, displayLocation])
 
