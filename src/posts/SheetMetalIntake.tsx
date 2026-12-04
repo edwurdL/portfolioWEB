@@ -45,7 +45,7 @@ export default function SheetMetalIntake() {
       <FigureRow>
         {/* The same photo as in the robot structures post. */}
         <Figure folder="vex-robot-structures" file="1-subassembly.webp" caption="Before: the earlier multi-piece intake subassembly, December 3" />
-        <Figure folder={FOLDER} file="5052.webp" caption="After: the one-piece 5052 aluminum intake mounted on the robot" />
+        <Figure folder={FOLDER} file="5052.webp" caption="After: the unibody 5052 aluminum intake mounted on the robot" />
       </FigureRow>
     </>
   )

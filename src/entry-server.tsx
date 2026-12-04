@@ -7,6 +7,7 @@ import { StaticRouter } from 'react-router-dom'
 import App from './App'
 
 export { SITE, routeMeta, prerenderPaths } from './lib/site'
+export { bandOf, SWATCHES } from './lib/colorBand'
 
 export function render(url: string): string {
   return renderToString(

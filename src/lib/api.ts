@@ -61,13 +61,18 @@ let photoList: Promise<Photo[]> | undefined
 let photoListResult: Photo[] | undefined
 
 export function loadPhotos(): Promise<Photo[]> {
-  photoList ??= fetchJSON<ApiPhoto[]>('/api/photos').then(
-    data => (photoListResult = data.map(mapPhoto)),
-    err => {
-      photoList = undefined // let the next caller retry
-      throw err
-    }
-  )
+  photoList ??= fetchJSON<ApiPhoto[]>('/api/photos')
+    .then(
+      data => data.map(mapPhoto),
+      err => {
+        if (import.meta.env.DEV) return [] // falls through to the mock set below
+        photoList = undefined // let the next caller retry
+        throw err
+      }
+    )
+    // Local dev only (the API blocks localhost via CORS); live visitors never see invented photos.
+    .then(async list => (photoListResult =
+      list.length || !import.meta.env.DEV ? list : (await import('./mockPhotos')).MOCK))
   return photoList
 }
 

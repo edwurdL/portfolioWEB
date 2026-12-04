@@ -54,7 +54,7 @@ export default function Grubblio() {
         caption="Two guesses compared with the answer, column by column: Pide is 45% close, Cheeseburger 28%"
       />
 
-      <Figure folder={FOLDER} file="7-wrong-guess.gif" caption="A wrong guess: Bangers and Mash misses, a plate breaks, and the ticket reveals Flour as the seventh ingredient" />
+      <Figure folder={FOLDER} file="7-wrong-guess.webp" caption="A wrong guess: Bangers and Mash misses, a plate breaks, and the ticket reveals Flour as the seventh ingredient" />
 
       <p>Every dish photo, sound effect and font is credited in the game.</p>
 
@@ -117,7 +117,7 @@ export default function Grubblio() {
         caption="A Daily dish solved in one guess: the answer, its photo and the photographer’s credit"
       />
 
-      <Figure folder={FOLDER} file="8-right-guess.gif" caption="A right guess: Cinnamon Roll is served, and the answer card shows it with its photo" />
+      <Figure folder={FOLDER} file="8-right-guess.webp" caption="A right guess: Cinnamon Roll is served, and the answer card shows it with its photo" />
 
       <h2>Accounts and history</h2>
       <p>

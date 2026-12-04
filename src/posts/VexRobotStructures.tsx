@@ -17,7 +17,7 @@ export default function VexRobotStructures() {
 
       <FigureRow>
         <Figure folder={FOLDER} file="smallrobot.webp" caption="The small robot, which I designed and built" />
-        <Figure folder={FOLDER} file="bigrobot.webp" caption="Our larger robot, where I was mainly responsible for the plastic guards" />
+        <Figure folder={FOLDER} file="0-stock-vex.webp" caption="The stock VEX version that the custom structures replaced and built on top of, October 2025" />
       </FigureRow>
 
       <h2>The prototype: black plastic</h2>
@@ -35,8 +35,8 @@ export default function VexRobotStructures() {
       </FigureRow>
 
       <FigureRow>
-        <Figure folder={FOLDER} file="2-prototype-bench.gif" caption="Testing the prototype on the bench, December 6" />
-        <Figure folder={FOLDER} file="3-prototype-field.gif" caption="The prototype on the field, December 8" />
+        <Figure folder={FOLDER} file="2-prototype-bench.webp" caption="Testing the prototype on the bench, December 6" />
+        <Figure folder={FOLDER} file="3-prototype-field-clip.webp" caption="The prototype on the field, December 8" />
       </FigureRow>
 
       <Figure folder={FOLDER} file="3-prototype-field.webp" caption="The prototype, with its black ABS shell up top" />
@@ -96,6 +96,14 @@ export default function VexRobotStructures() {
       </FigureRow>
 
       <Figure folder={FOLDER} file="8-march.webp" caption="The robot in March, with its team plates on" />
+
+      <h2>A fold-out hook</h2>
+      <p>
+        Our gameplay strategy called for a custom hook structure on the robot. Fitting it in meant
+        designing compact mechanisms that fold out.
+      </p>
+
+      <Figure folder={FOLDER} file="9-hook.webp" caption="The hook folding out on the field, March 4" />
 
       <h2>How I approached the parts</h2>
       <p>

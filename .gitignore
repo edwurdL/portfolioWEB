@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build output: Cloudflare Pages runs `pnpm build` itself
+docs
+tsconfig.tsbuildinfo

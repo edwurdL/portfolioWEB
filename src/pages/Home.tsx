@@ -9,7 +9,6 @@ import type { Photo } from '../types'
 import { PROJECTS, TitleWithIcon, statusLine } from './Projects'
 import { POSTS, postBySlug, postForProject } from '../posts'
 import { TERMS, courseAnchor } from './Coursework'
-import { MOCK as MOCK_PHOTOS } from './Photos'
 import PhotoCube from '../components/PhotoCube'
 // Bio text lives in /aboutme.txt at the project root — edit that file and
 // rebuild; blank lines between blocks render as separate paragraphs.
@@ -59,7 +58,7 @@ const FEATURED = ([
   },
   {
     slug: 'robot-controls-library',
-    // A 216px-wide animated WebP made from the post's test-route.gif (12.5 MB),
+    // A 216px-wide animated WebP made from the post's test-route clip,
     // so the home page doesn't download the full GIF.
     media: {
       src: projectPhoto('robot-controls-library', 'test-route-preview.webp'),
@@ -332,13 +331,11 @@ export default function Home() {
   const [coursePreviews] = useState(() => shuffled(COURSE_PREVIEWS))
 
   useEffect(() => {
-    // Same rule as the Photos page: the mock set only stands in during local
-    // dev. Live, an unreachable API just leaves the card without a preview.
-    const fallback = import.meta.env.DEV ? MOCK_PHOTOS : []
+    // An unreachable API just leaves the card without a preview.
     const toPreviews = (list: Required<Photo>[]) =>
       shuffled(list).slice(0, PHOTO_PREVIEW_COUNT).map(photoPreview)
     loadPhotos()
-      .then(data => (data.length ? data.map(createPhoto) : fallback), () => fallback)
+      .then(data => data.map(createPhoto), () => [])
       .then(list => {
         setPhotos(list)
         setPhotoPreviews(toPreviews(list))

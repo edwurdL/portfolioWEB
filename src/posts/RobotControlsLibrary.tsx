@@ -71,7 +71,7 @@ export default function RobotControlsLibrary() {
         caption="The whole turning autotune: two open-loop spins to measure the drivetrain, then six verification turns"
       />
 
-      <Figure folder={FOLDER} file="autotune-turn.gif" caption="The robot auto-tuning its turning PID constants" />
+      <Figure folder={FOLDER} file="autotune-turn.webp" caption="The robot auto-tuning its turning PID constants" />
 
       <p>
         <strong>Measure.</strong> The robot spins in place twice at two fixed power levels, with no
@@ -107,7 +107,7 @@ export default function RobotControlsLibrary() {
         caption="The six verification turns near the 90° target. Each higher kP arrives sooner; the sixth swings past and rings, so the fifth is kept"
       />
 
-      <Figure folder={FOLDER} file="test-route.gif" caption="A test route run after auto-tuning the PID constants" />
+      <Figure folder={FOLDER} file="test-route.webp" caption="A test route run after auto-tuning the PID constants" />
 
       <h2>Tracking wheel auto offsets</h2>
       <p>
@@ -116,7 +116,7 @@ export default function RobotControlsLibrary() {
         measuring those offsets by hand, I made the library calibrate them automatically.
       </p>
 
-      <Figure folder={FOLDER} file="auto-offsets.gif" caption="The robot automatically finding its tracking wheel offsets" />
+      <Figure folder={FOLDER} file="auto-offsets.webp" caption="The robot automatically finding its tracking wheel offsets" />
 
       <Figure folder={FOLDER} file="4-tracking-wheels.webp" caption="Tracking wheel placement" />
 

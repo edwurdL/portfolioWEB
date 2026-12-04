@@ -4,6 +4,7 @@
 // Pages serves those files as-is, so link previews and crawlers that don't run
 // JavaScript still see the page. Also writes 404.html (the host's fallback
 // for any other path), sitemap.xml and robots.txt.
+import assert from 'node:assert/strict'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -12,9 +13,17 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'docs')
 const ssrDir = join(root, 'dist-ssr')
 
-const { render, routeMeta, prerenderPaths, SITE } = await import(
+const { render, routeMeta, prerenderPaths, SITE, bandOf, SWATCHES: S } = await import(
   pathToFileURL(join(ssrDir, 'entry-server.js')).href
 )
+
+// The gallery's color filter must agree with the API's swatchFor
+// (portfolioAPI/src/lib/colors.ts); a moved band boundary fails the build here.
+for (const [hex, want] of [
+  ['#ff0000', S.Red], ['#ff8000', S.Warm], ['#e0c000', S.Yellow], ['#20c040', S.Green],
+  ['#00a0b0', S.Teal], ['#2040e0', S.Blue], ['#a020f0', S.Purple], ['#e00060', S.Red],
+  ['#8a7a70', S.Neutral], ['#202020', S.Dark], ['#f0f0f0', S.Light],
+]) assert.equal(bandOf(hex), want, `bandOf(${hex})`)
 
 const template = await readFile(join(outDir, 'index.html'), 'utf8')
 const META = /<!-- meta:start[\s\S]*?<!-- meta:end -->/

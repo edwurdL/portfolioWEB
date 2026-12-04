@@ -47,7 +47,7 @@ export default function LeapHandRl() {
         training script, let it run, and then tested the result on the hand.
       </p>
 
-      <Figure folder={FOLDER} file="cube.gif" caption="The hand manipulating a cube, July 2024" />
+      <Figure folder={FOLDER} file="cube.webp" caption="The hand manipulating a cube, July 2024" />
     </>
   )
 }

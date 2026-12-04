@@ -156,7 +156,7 @@ export const PROJECTS: ProjectEntry[] = [
     id: '15',
     partOf: '14',
     cover: projectPhoto('sheet-metal-intake', 'card.webp'),
-    title: 'One-Piece Sheet Metal Intake',
+    title: 'Unibody Sheet Metal Intake',
     category: 'robotics',
     date: 'Mar–Apr 2026',
     shortDesc: 'An intake bent from a single sheet of metal instead of built from multiple pieces, with the geometry verified in polycarbonate first, then moved from 6061 aluminum, which cracked when bent, to 5052.',
