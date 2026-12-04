@@ -100,7 +100,7 @@ scripts/        prerender.mjs (runs in the build), og-image.mjs (renders public/
                 export-diagrams.mjs (writes diagrams/)
 diagrams/       The UML diagrams above, as SVG, exported from src/posts/diagrams.tsx
 aboutme.txt     Home page bio, imported raw; blank lines separate paragraphs
-docs/           Build output (what Cloudflare Pages deploys; not committed)
+docs/           Build output (what Cloudflare Pages deploys)
 ```
 
 ### Editing content
