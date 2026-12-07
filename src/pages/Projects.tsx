@@ -61,6 +61,19 @@ export function TitleWithIcon({ title, icon, size }: { title: string; icon?: str
 
 export const PROJECTS: ProjectEntry[] = [
   {
+    id: '17',
+    cover: projectPhoto('competition-robot-2026-27', 'card-still.webp'),
+    animated: projectPhoto('competition-robot-2026-27', 'card-preview.webp'),
+    title: '2026/2027 Competition Robot',
+    category: 'robotics',
+    date: 'Nov–Dec 2026',
+    shortDesc: 'Our VEX competition robot for the 2026/2027 season, built around a tall, string-driven multi-stage lift: first built in early November, then rebuilt from the ground up, drivetrain included, with separate drive ropes after rope slipping on the drive pulley threw off its tension. A rebuild to cut friction is next.',
+    tags: ['Mechanical Design', 'VEX', 'Robotics', 'Prototyping'],
+    status: 'in-progress',
+    repoUrl: '',
+    liveUrl: '',
+  },
+  {
     id: '13',
     cover: projectPhoto('grubblio', 'card-still.webp'),
     animated: projectPhoto('grubblio', 'card-preview.webp'),

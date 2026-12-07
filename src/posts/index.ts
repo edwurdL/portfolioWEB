@@ -11,6 +11,7 @@ import Grubblio from './Grubblio'
 import CustomVexComponents from './CustomVexComponents'
 import SheetMetalIntake from './SheetMetalIntake'
 import MoldedWheels from './MoldedWheels'
+import CompetitionRobot2026 from './CompetitionRobot2026'
 
 /**
  * Projects that open as their own page at /projects/<slug>. `projectId`
@@ -25,6 +26,7 @@ export interface Post {
 }
 
 export const POSTS: Post[] = [
+  { slug: 'competition-robot-2026-27', projectId: '17', Body: CompetitionRobot2026 },
   { slug: 'grubblio',                 projectId: '13', Body: Grubblio },
   { slug: 'robot-controls-library',   projectId: '10', Body: RobotControlsLibrary },
   { slug: 'portfolio-website',        projectId: '1',  Body: PortfolioWebsite },
