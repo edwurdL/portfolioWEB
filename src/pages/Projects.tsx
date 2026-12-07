@@ -95,7 +95,7 @@ export const PROJECTS: ProjectEntry[] = [
     title: 'ESP32 Sensor Coprocessor for Position Tracking',
     category: 'robotics',
     date: 'Jun 2026, Aug–Oct 2026',
-    shortDesc: 'Third-party VL53L1X time-of-flight sensors read over I2C by an ESP32 coprocessor, streamed over serial to the main robot controller to validate position tracking.',
+    shortDesc: 'Third-party VL53L1X time-of-flight sensors read over I2C by an ESP32 coprocessor, streamed over serial to the main robot controller, with the goal of validating position tracking. Sensor validation tested; full program and autonomous integration still in progress.',
     tags: ['ESP32', 'I2C', 'Embedded', 'Sensors', 'Robotics'],
     status: 'in-progress',
     repoUrl: '',

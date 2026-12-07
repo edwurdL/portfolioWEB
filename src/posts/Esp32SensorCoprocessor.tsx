@@ -1,15 +1,22 @@
 import Figure, { FigureRow } from './Figure'
+import Note from './Note'
 
 const FOLDER = 'esp32-sensor-coprocessor'
 
 export default function Esp32SensorCoprocessor() {
   return (
     <>
+      <Note>
+        This project is still in progress. I’ve tested the earlier versions to validate the sensors
+        themselves, but the coprocessor hasn’t been integrated into the full robot program or tested
+        in autonomous routines yet.
+      </Note>
+
       <p>
         I wanted time-of-flight distance sensors on the robot, but its controller has no native
         support for them. So I brought them in anyway, using an ESP32 as a dedicated sensor
-        coprocessor, and then used their readings to check how well the robot’s position tracking
-        holds up.
+        coprocessor, with the goal of using their readings to check how well the robot’s position
+        tracking holds up.
       </p>
 
       <h2>Picking the sensor</h2>
@@ -57,16 +64,34 @@ export default function Esp32SensorCoprocessor() {
 
       <FigureRow>
         <Figure folder={FOLDER} file="pcb-layout.webp" caption="PCB layout" />
-        <Figure folder={FOLDER} file="pcb-bare.webp" caption="The bare PCB" />
+        <Figure folder={FOLDER} file="pcb-assembled.webp" caption="PCB prototype" />
       </FigureRow>
 
-      <Figure folder={FOLDER} file="pcb-assembled.webp" caption="The PCB with the ESP32 and modules fitted" />
-
-      <h2>Checking position tracking</h2>
+      <h2>PCB issues</h2>
       <p>
-        The distance measurements gave me an independent reference for the robot’s position. By
-        comparing the robot’s reported pose against measured distances to fixed field elements, I could
-        confirm that the tracking held up over the length of a match.
+        After installing the ESP32 and testing it with a power cable directly, the board would get very hot.
+        I pulled the ESP32 off quickly, and its power light still turns on when it’s powered on its own.
+        At first I assumed that there was a short or some incorrect wiring with the ground.
+        It was still missing the two 2.4k resistors, so I started there.
+      </p>
+      <p>
+        After soldering on the two missing resistors, the issue still persisted.
+        We went back to check the PCB layout and realized that the left and right side of the ESP32
+        was swapped (evident in the pictures above).
+        <br />
+        <br />
+        Besides the oversight on the swapped sides, the footprint that we used in Altium does not match
+        the dev board we physically have. We started by plugging in the ESP32 upside down with the sides matching the layout.
+        It wasn't overheating anymore, but it also wasn't turning on with the power from the brain.
+        <br />
+        <br />
+        We then grabbed some jumper cables and wired the ESP32 pinout manually to the correct spots without success.
+        Reviewing the layout again, we realized we misunderstood the pinout, and the ESP32’s 3.3 V
+        output pin is wired to the plane that should carry 5 V.
+        <br />
+        <br />
+        I haven’t pinned down the cause of the overheating yet. I’m doing more testing to find it,
+        and I’ll order new boards once I’ve verified these issues.
       </p>
     </>
   )
